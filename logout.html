@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Logging Out...</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #fffaf0;
+      color: #333;
+      text-align: center;
+    }
+
+    .logout-message {
+      border: 1px solid #ff6b6b;
+      padding: 2rem;
+      border-radius: 10px;
+      background-color: #ffeaea;
+    }
+
+    .logout-message h2 {
+      color: #ff6b6b;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logout-message">
+    <h2>You are being logged out...</h2>
+    <p>Redirecting to the homepage in a moment.</p>
+  </div>
+
+  <script>
+    // Clear login info
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+
+    // Redirect after 2 seconds
+    setTimeout(() => {
+      window.location.href = 'landing.html';
+    }, 2000);
+  </script>
+
+</body>
+</html>

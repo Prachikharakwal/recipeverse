@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RecipeVerse</title>
+  <link rel="stylesheet" href="stylee.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+ 
+</head>
+<body>
+  <header>
+    <nav id="navbar">
+      <h1>RecipeVerse</h1>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#submit">Contact</a></li>
+        <li><a href="logout.html" onclick="logout()">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="home-section">
+    <div class="home-content">
+      <h1>Welcome to Recipeverse</h1>
+      <p>Your delicious destination for discovering, sharing, and loving global flavors! From spicy Indian dishes to delightful French desserts — we've got it all.</p>
+      <a href="#recipes" class="home-btn">Explore Recipes</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section about-section">
+    <div class="about-content">
+      <div class="about-text">
+        <h2>About Us</h2>
+        <p><strong>RecipeVerse</strong> is a passionate community of food lovers who believe that the best way to connect with others is through great food. We offer a variety of recipes, from traditional home-cooked meals to exotic international cuisines.</p>
+        <p>Our platform allows users to explore handpicked recipes, contribute their own, and learn cooking tips and tricks. We believe cooking is an art, and every dish tells a story. Whether you're a beginner or an experienced chef, RecipeVerse is your ultimate food companion.</p>
+      </div>
+      <img src="images/about-cooking.avif" alt="About Us Cooking Image" class="about-image" />
+    </div>
+  </section>
+
+  <!-- Recipes Section -->
+  <section id="recipes" class="section">
+    <h2>Recipes</h2>
+
+    <!-- Top Trending -->
+    <div class="recipe-category">
+      <h3>Top Trending</h3>
+      <div class="recipes-grid">
+        <div class="recipe-card" data-recipe="lavaCake"><img src="images/lava-cake.avif" alt="Lava Cake"><h4>Chocolate Lava Cake</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="cheesecake"><img src="images/cheesecake.avif" alt="Cheesecake"><h4>Cheesecake</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="carbonara"><img src="images/carbonara.avif" alt="Carbonara"><h4>Spaghetti Carbonara</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="tacos"><img src="images/tacos.avif" alt="Tacos"><h4>Mexican Tacos</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="butterChicken"><img src="images/butter-chicken.avif" alt="Butter Chicken"><h4>Butter Chicken</h4><button class="view-recipe-btn">View Recipe</button></div>
+      </div>
+    </div>
+
+    <!-- Lunch -->
+    <div class="recipe-category">
+      <h3>Lunch</h3>
+      <div class="recipes-grid">
+        <div class="recipe-card" data-recipe="salad"><img src="images/caesar-salad.avif" alt="Caesar Salad"><h4>Caesar Salad</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="grilledChicken"><img src="images/grilled-chicken.avif" alt="Grilled Chicken"><h4>Grilled Chicken</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="pasta"><img src="images/pasta.avif" alt="Pasta"><h4>Veggie Pasta</h4><button class="view-recipe-btn">View Recipe</button></div>
+      </div>
+    </div>
+
+    <!-- Snacks -->
+    <div class="recipe-category">
+      <h3>Snacks</h3>
+      <div class="recipes-grid">
+        <div class="recipe-card" data-recipe="nachos"><img src="images/nachos.avif" alt="Nachos"><h4>Cheesy Nachos</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="springRolls"><img src="images/spring-rolls.avif" alt="Spring Rolls"><h4>Veg Spring Rolls</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="samosa"><img src="images/samosa.avif" alt="Samosa"><h4>Indian Samosa</h4><button class="view-recipe-btn">View Recipe</button></div>
+      </div>
+    </div>
+
+    <!-- Dinner -->
+    <div class="recipe-category">
+      <h3>Dinner</h3>
+      <div class="recipes-grid">
+        <div class="recipe-card" data-recipe="pizza"><img src="images/pizza.avif" alt="Pizza"><h4>Margherita Pizza</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="biryani"><img src="images/biryani.avif" alt="Biryani"><h4>Hyderabadi Biryani</h4><button class="view-recipe-btn">View Recipe</button></div>
+        <div class="recipe-card" data-recipe="ramen"><img src="images/ramen.avif" alt="Ramen"><h4>Japanese Ramen</h4><button class="view-recipe-btn">View Recipe</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipe Details (Hidden Initially) -->
+  <section id="recipe-details" class="recipe-details hidden">
+    <button id="close-details">✖</button>
+    <h3 id="recipe-title"></h3>
+    <img id="recipe-image" src="" alt="">
+    <p id="recipe-description"></p>
+    <h4>Steps to Prepare:</h4>
+    <ol id="recipe-steps"></ol>
+    <h4>Video:</h4>
+    <iframe id="recipe-video" width="560" height="315" src="" frameborder="0" allowfullscreen></iframe>
+  </section>
+
+  <!-- Submit Recipe Section -->
+  <section id="submit" class="section">
+  <h2>Submit Your Recipe</h2>
+  <form id="recipeForm">
+    <input type="email" name="user_email" placeholder="Your Email" required />
+    <input type="text" name="title" placeholder="Recipe Title" required />
+    <textarea name="description" placeholder="Describe your recipe..." required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Email: hello@recipeverse.com</p>
+    <p>Follow us on Instagram <strong>@recipeverse</strong></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 RecipeVerse. All rights reserved.</p>
+  </footer>
+  <script>
+    
+  const username = localStorage.getItem('username');
+
+  if ( !username) {
+    alert("Please login to access this page.");
+    window.location.href = 'signinn.html';
+  }
+
+  // Show username
+  document.querySelector('.home-content h2').textContent = `Welcome, ${username}`;
+
+    function logout() {
+      
+      localStorage.removeItem('username');
+      alert("Logged out successfully!");
+      window.location.href = 'landing.html';
+    }
+  </script>
+
+  <script src="ja.js" defer></script>
+</body>
+</html>
